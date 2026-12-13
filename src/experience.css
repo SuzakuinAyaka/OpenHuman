@@ -1,0 +1,284 @@
+/* 固定导航和长文档共用偏移，保留键盘聚焦与锚点的位置。 */
+:root {
+  --header: 81px;
+  --ease: cubic-bezier(0.2, 0.75, 0.24, 1);
+  --display: 'Source Serif 4 Variable', 'Noto Serif SC Variable', 'Songti SC', serif;
+  --thumb: light-dark(#918f85, #838578);
+  scroll-padding-top: calc(var(--header) + 14px);
+  scrollbar-color: var(--thumb) transparent;
+  scrollbar-width: auto;
+}
+.site {
+  padding-top: var(--header);
+}
+header {
+  position: fixed;
+  inset: 0 0 auto;
+  height: var(--header);
+}
+header .active {
+  color: var(--red);
+}
+@media (max-width: 440px) {
+  .menu-toggle {
+    margin-left: 1px;
+    border: 0;
+  }
+  .actions .icon {
+    padding-inline: 4px;
+    min-width: 32px;
+  }
+}
+@media (max-width: 1170px) and (min-width: 1101px) {
+  .actions .btn {
+    margin-left: 2px;
+    padding-inline: 11px;
+  }
+}
+.home .section > .plate {
+  max-width: 92%;
+}
+@media (max-width: 760px) {
+  .home .section > .plate {
+    max-width: none;
+  }
+}
+.skip {
+  position: fixed;
+  left: 12px;
+  top: -90px;
+  z-index: 50;
+  padding: 12px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.skip:focus {
+  top: 8px;
+}
+@media (max-width: 760px) {
+  :root {
+    --header: 66px;
+  }
+}
+:is(.table, pre, aside, textarea, .thread, .popup) {
+  scrollbar-color: var(--thumb) transparent;
+  scrollbar-width: thin;
+}
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  ::-webkit-scrollbar-thumb {
+    border-radius: 12px;
+    background: var(--thumb);
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+}
+@media (forced-colors: active), (prefers-contrast: more) {
+  :root,
+  :is(.table, pre, aside, textarea, .thread, .popup) {
+    scrollbar-color: auto;
+    scrollbar-width: auto;
+  }
+}
+:where(
+  header,
+  footer,
+  nav,
+  aside,
+  button,
+  summary,
+  label,
+  figure,
+  .btn,
+  .editorial,
+  h1,
+  h2,
+  h3,
+  h4,
+  .toolbar,
+  .stat
+) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+:is(
+  input,
+  textarea,
+  pre,
+  code,
+  kbd,
+  samp,
+  td,
+  th,
+  .thread,
+  .prose,
+  .notice,
+  .error,
+  .selectable,
+  .editorial article p,
+  .section-lead
+) {
+  -webkit-user-select: text;
+  user-select: text;
+}
+::selection {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--art) 28%, var(--paper));
+}
+.editorial :where(.page) h1,
+.editorial h2,
+.home h3,
+.editorial .intro + .grid2 article h3 {
+  font-family: var(--display);
+  font-weight: 550;
+  letter-spacing: -0.028em;
+  line-height: 1.28;
+}
+.editorial .intro {
+  max-width: 850px;
+}
+.editorial .intro > p,
+.section-lead {
+  max-width: 40em;
+  font-size: clamp(1.04rem, 1.35vw, 1.3rem);
+  line-height: 1.85;
+  text-wrap: balance;
+}
+.section-lead {
+  margin: -4px 0 40px;
+}
+.home .rule h3 {
+  font-size: clamp(1.3rem, 2vw, 1.85rem);
+}
+.home .rule.spread {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr auto;
+  gap: 20px;
+  align-items: center;
+}
+.home a.rule {
+  padding: 28px 0;
+}
+
+.home .grid4 a.rule h4 {
+  font-size: 1.28rem;
+}
+.home .facts strong {
+  font-family: var(--display);
+  font-weight: 540;
+}
+.home .section .stack > p {
+  max-width: 38em;
+}
+.home .rule progress {
+  max-width: 100%;
+  width: 100%;
+  accent-color: var(--art);
+}
+@media (max-width: 760px) {
+  .home .rule.spread {
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+  }
+  .home a.rule.spread p {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .home .rule progress {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .home .section .row.spread {
+    gap: 12px;
+  }
+  .home a.rule {
+    padding-block: 20px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page-enter-active {
+    transition:
+      opacity 0.26s ease,
+      transform 0.38s var(--ease);
+  }
+  .page-enter-from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  .page-leave-active {
+    display: none;
+  }
+  .popup,
+  dialog[open],
+  .workspace aside,
+  .thread article,
+  .catalog-list,
+  .reveal {
+    animation: arrive 0.29s var(--ease) both;
+  }
+  dialog[open]::backdrop {
+    animation: fade 0.2s ease;
+  }
+  .btn,
+  .icon,
+  a.panel,
+  a.rule,
+  header nav button svg,
+  .btn svg,
+  .release svg,
+  a.rule svg.lucide {
+    transition:
+      color 0.18s,
+      background-color 0.22s,
+      border-color 0.2s,
+      transform 0.28s var(--ease);
+  }
+  .btn:active:not(:disabled) {
+    transform: scale(0.975);
+  }
+  header nav [aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+  @media (hover: hover) {
+    a.panel:hover {
+      transform: translateY(-3px);
+      border-color: var(--ink);
+    }
+    a.rule:hover > svg.lucide:last-child,
+    .btn:hover .lucide-arrow-up-right {
+      transform: translate(3px, -3px);
+    }
+    .release:hover svg {
+      transform: translateX(4px);
+    }
+    .btn:hover .lucide-book-open {
+      transform: rotate(-7deg);
+    }
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.24s;
+    animation-timing-function: ease-in-out;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
