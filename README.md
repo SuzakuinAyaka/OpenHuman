@@ -46,6 +46,16 @@ TTFT 和输出速度是虚拟时间指标，实际播放按比例缩短。历史
 
 ## 静态部署
 
+### GitHub Pages 自动部署
+
+首次部署时，在 GitHub 仓库的 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
+
+将 [.github/workflows/pages.yml](.github/workflows/pages.yml) 推送到仓库默认分支后，每次推送到该分支都会自动构建并部署。也可在 **Actions → Deploy OpenHuman to GitHub Pages → Run workflow** 选择默认分支手动运行。其他分支会跳过部署。
+
+工作流使用 Node.js 24 和 `npm ci` 安装锁定依赖，读取 Pages 站点路径设置 `DEPLOY_BASE`，通过类型检查和构建后只发布 `dist/`。无需配置个人令牌或手动维护 `gh-pages` 分支。部署地址见工作流运行记录中的 `github-pages` 环境。
+
+### 手动构建与其他静态托管
+
 默认使用 History 路由。根路径部署直接发布 dist/ 的内容。子目录通过构建时的 DEPLOY_BASE 指定，保留首尾斜杠。
 
 - GitHub Pages 项目站使用下方命令，将 OpenHuman 替换为实际仓库名。构建会同时输出 404.html，在直接访问深链接时由它加载应用，初始 HTTP 响应可能为 404。
