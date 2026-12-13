@@ -213,6 +213,15 @@ function chooseTheme(id: string) {
             :to="'/' + key"
             >{{ nav(key) }}</RouterLink
           >
+          <a
+            class="inline-flex items-center gap-1"
+            href="https://github.com/SuzakuinAyaka/OpenHuman"
+            target="_blank"
+            rel="noopener noreferrer"
+            :aria-label="t('GitHub 仓库（新标签页打开）', 'GitHub repository (opens in a new tab)')"
+          >
+            GitHub <ArrowUpRight :size="16" aria-hidden="true" />
+          </a>
         </div>
         <small
           >© 2026 OpenHuman　{{
